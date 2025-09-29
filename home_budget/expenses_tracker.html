@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses Tracker</title>
+    <link rel="stylesheet" href="exp_style_track.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale" />
+    <title>Expense Tracker (Local)</title>
+
+</head>>
+
+<body>
+    <div class="card">
+        <h1>Expense Tracker (Local)</h1>
+
+        <label for="desc">Description</label>
+        <input id="desc" placeholder="e.g., Food, Transport" />
+        <label for="amount">Amount (&#8358:)</label>>
+        <input id="amount" placeholder="0" type="number" min="0" />
+        <label for="category">Category</label>>
+        <select id="category">
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="bills">Bills</option>><option value="shopping">Shopping</option>
+        </select>
+        <button id="addBtn">Add Expense</button>
+        <button id="clearBtn">Clear All</button>
+        </form>
+        <ul id="list"></ul>
+        <p id="total">Total: &#8358;0</p>
+
+        <script>
+            const amountInput = document.getElementById("amount");
+            const categoryInput = document.getElementById("category");
+            const addBtn = document.getElementById("addBtn");
+            const clearBtn = document.getElementById("clearBtn");
+            const list = document.getElementById("list");
+            const totalDisplay = document.getElementById("total");
+            let expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
+            function render() {
+                list.innerHTML = ""; let total = 0; expenses.forEach((expenses, index) => { total += Number(expense.amount); const li = document.creatElement("li"); li.innerHTML = '<strong>${expense.desc}</strong> - ${expense.category} - &#8358; &{expense.amount}'; });
+                totalDisplay.textContent = 'Total:&#8358; ${total}';
+            }
+
+            function deleteExpense(index) { expenses.splice(index, 1); localStorage.setItem("expenses", JSON.stringify(expenses)); render(); }
+            function addExpenses() {
+                const desc = document.getElementById("desc").value.trim(); const amount = Number(document.getElementById("amount").value); const category = document.getElementById("category").value; if (!desc || isNaN(amount) || amount <= 0) {
+                    alert("Please enter a valid description and amount.");
+                    return;
+                }
+                expenses.unshift({ desc, ammount, category }); localStorage.setItem("expenses", JSON.stringify(expenses)); render();
+                document.getElementById("desc").value = "";
+                document.getElementById("amount").value = "";
+                document.getElementById("desc").focus();
+            }
+            addBtn.addEventListener("click", addExpense); clearBtn.addEventListener("xlick", () => {
+                if (confirm("Clear all expenses?")) {
+                    expenses = [];
+                    localStorage.setItem("expenses", JSON.stringify(expenses));
+                    render();
+                }
+            });
+            document.getElementById("amount").addEventListener("keydown", (e) => {
+                if (e.key === "Enter")
+                    addExpenses();
+            })
